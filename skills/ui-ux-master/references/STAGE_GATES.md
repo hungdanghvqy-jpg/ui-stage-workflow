@@ -11,6 +11,7 @@ Không được chuyển sang giai đoạn tiếp theo khi Gate hiện tại ch�
 3. Nếu có repo mẫu tham chiếu: kiểm tra phiên bản Tailwind (`v3` vs `v4`), UI kit (`shadcn/ui`, `MUI`, `AntD`...), và font chữ.
 
 **Tiêu chí qua Gate 1:**
+- [ ] Chạy `node scripts/ui-gate.mjs --stage 1 --target <project_dir> [--ref <reference_repo>]` để trích xuất stack, CSS vars và xung đột trước khi sửa code.
 - [ ] Xác định rõ cấp tự chủ `L1` / `L2` / `L3` theo `AUTONOMY_LEVELS.md`.
 - [ ] Chốt danh sách file được phép sửa (`allowlist`) và thiết bị mục tiêu (Desktop / Mobile / PWA).
 - [ ] Nếu stack repo mẫu xung đột với dự án đích, ghi rõ chiến lược tách lớp (chỉ lấy token/CSS biến, không cài đè framework).
@@ -21,6 +22,7 @@ Không được chuyển sang giai đoạn tiếp theo khi Gate hiện tại ch�
 **Mục tiêu:** Tránh giao diện "AI đại trà" và ngăn AI tự đổi phong cách ở các lượt sửa sau.
 
 **Tiêu chí qua Gate 2:**
+- [ ] Chạy `node scripts/ui-gate.mjs --stage 2 --target <project_dir>` đạt `PASS` (không còn chữ mẫu `[Tên Dự Án]` / `*(ví dụ:...)*`).
 - [ ] Áp dụng `frontend-design` để chọn hướng thẩm mỹ phù hợp chủ đề (không nhồi card lồng card, không gradient trang trí thừa, không ALL-CAPS eyebrow vô nghĩa).
 - [ ] Tạo hoặc cập nhật `DESIGN.md` khóa: 4–5 mã màu có vai trò, 1–2 font hỗ trợ đầy đủ dấu tiếng Việt, thang spacing, và **1 điểm nhấn thị giác chính**.
 - [ ] Với nâng cấp lớn (`L3`) hoặc đổi bố cục chính: dựng 1 màn đại diện (hoặc HTML mockup) để người dùng duyệt **1 lần** trước khi nhân rộng sang các màn khác.

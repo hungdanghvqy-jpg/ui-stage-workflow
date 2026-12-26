@@ -81,8 +81,8 @@ async def run_pipeline(scope):
         Reference repo: {reference_repo or 'None'}
 
         Apply ui-ux-master (Stage 1) and ui-ux-design-system (Pre-design gate):
-        1. Determine autonomy level (L1/L2/L3).
-        2. Identify exact stack (framework, Tailwind v3 vs v4, UI library).
+        1. Run `node scripts/ui-gate.mjs --stage 1 --target {target_dir}` (and `--ref {reference_repo}` if set) to inspect framework, Tailwind version, CSS vars, and conflicts.
+        2. Determine autonomy level (L1/L2/L3).
         3. List allowed_files for this Goal and any CSS/dependency conflicts with reference_repo.
         Do NOT edit code in Stage 1. Return JSON via finish.
         """,
@@ -103,9 +103,10 @@ async def run_pipeline(scope):
 
         Apply frontend-design + ui-ux-design-system (Stage 2):
         - Check if {target_dir}/DESIGN.md exists and is LOCKED.
-        - If missing or DRAFT, create/update {target_dir}/DESIGN.md with:
+        - If missing or DRAFT, create/update {target_dir}/DESIGN.md (using templates/DESIGN.md structure) with:
           4-5 role-based hex colors, 1-2 Vietnamese-capable fonts, spacing scale,
           1 bold focal point, form/table standards, and explicit anti-generic bans.
+        - Run `node scripts/ui-gate.mjs --stage 2 --target {target_dir} --json` and verify status is PASS before proceeding.
         - If reference_repo is provided, port ONLY tokens/fonts/base CSS vars first (no blind copy).
         Return JSON via finish.
         """,

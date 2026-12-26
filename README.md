@@ -28,9 +28,13 @@ Bạn không cần nhớ nhiều skill rời rạc. Mọi tác vụ chỉnh sử
 - `skills/ui-ux-master/` — Bản nâng cấp skill điều phối 5 giai đoạn (`SKILL.md`, `references/STAGE_GATES.md`, `references/ROUTING.md`, giữ nguyên `PROJECT_CONTRACT.md`, `AUTONOMY_LEVELS.md`, `DESIGN_PROFILES.md`).
 - `templates/DESIGN.md` — File mẫu **Design Lock** tối ưu sẵn cho app nhiều Form & Bảng danh sách.
 - `workflows/ui_stage_pipeline.py` — Script điều phối tự động 5 pha cho `run_workflow` trong AntiGem.
+- `scripts/ui-gate.mjs` — **1 lệnh duy nhất** điều phối Gate 1→4 (`--stage 1|2|3|4`).
+- `scripts/inspect-stack.mjs` — Soi stack (`React`/`Next`/`Vite`, Tailwind `v3`/`v4`, CSS vars, font) và kiểm xung đột với repo mẫu ở Giai đoạn 1.
+- `scripts/check-design-lock.mjs` — Kiểm tra `DESIGN.md` đã điền đủ màu, font, điểm nhấn và thứ cấm dùng ở Giai đoạn 2.
 - `scripts/static-ui-check.mjs` — Script kiểm lỗi tĩnh (chạy bằng Node thuần, **0 cần cài thêm thư viện**, chạy ngay được cả trên Termux lẫn PC).
-- `scripts/audit-payload.js` — Script đo lỗi DOM/CSS trực tiếp trong trình duyệt (tràn ngang, chữ bị cắt, nút bị che, tương phản WCAG, form thiếu label, bảng tràn mobile).
+- `scripts/audit-payload.js` — Script đo lỗi DOM/CSS trực tiếp trong trình duyệt (tràn ngang, chữ bị cắt, ảnh lỗi, dòng tiếng Việt chật, nút bị che, tương phản WCAG, form thiếu label, bảng tràn mobile).
 - `scripts/run-ui-audit.mjs` — Runner chạy Playwright đa viewport (`desktop`, `mobile`, `narrow`), chụp ảnh `.png` và xuất `report.json` + `report.md`.
+- `scripts/sync-skill.mjs` — Đồng bộ gói skill `ui-ux-master` đã nâng cấp vào `~/.gemini/config/skills/ui-ux-master/`.
 - `tests/ui-workflow.test.mjs` — Bộ test tự động kiểm chứng các script và cấu trúc repo.
 
 ---

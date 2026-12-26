@@ -124,14 +124,21 @@ export function runBrowserAudit(options = {}) {
       }
     }
 
-    // 3. Contrast check on visible text nodes (P2)
+    // 3. Contrast, Vietnamese line-height, & line-length checks on visible text nodes (P2)
     if (hasDirectText) {
+      const fontSize = parseFloat(style.fontSize) || 14;
+      const lineHeightPx = parseFloat(style.lineHeight);
+      if (el.scrollHeight > fontSize * 1.9 && Number.isFinite(lineHeightPx) && lineHeightPx / fontSize < 1.22) {
+        addIssue('P2', 'cramped_line_height', `Line height ${(lineHeightPx / fontSize).toFixed(2)}x is cramped for Vietnamese diacritics`, buildSelector(el));
+      }
+      if ((el.tagName === 'P' || el.tagName === 'LI') && el.textContent.trim().length > 100 && rect.width > fontSize * 55) {
+        addIssue('P2', 'long_line_length', `Paragraph line width (${Math.round(rect.width)}px) is overly wide; consider max-width ~65-75ch`, buildSelector(el));
+      }
       const fg = parseRgba(style.color);
       if (fg && fg.a > 0.1) {
         const bg = getEffectiveBackground(el);
         const compositeFg = fg.a < 1 ? blendOver(fg, bg) : fg;
         const ratio = contrastRatio(compositeFg, bg);
-        const fontSize = parseFloat(style.fontSize) || 14;
         const fontWeight = parseInt(style.fontWeight, 10) || 400;
         const isLarge = fontSize >= 24 || (fontSize >= 18.66 && fontWeight >= 700);
         const minRatio = isLarge ? 3.0 : 4.5;
@@ -139,6 +146,19 @@ export function runBrowserAudit(options = {}) {
           addIssue('P2', 'low_contrast', `Contrast ${ratio.toFixed(2)}:1 below ${minRatio}:1`, buildSelector(el), { ratio: Number(ratio.toFixed(2)) });
         }
       }
+    }
+
+    // 3b. Oversized sticky/fixed bars on mobile (P1)
+    if (vw <= 480 && (style.position === 'fixed' || style.position === 'sticky') && rect.width > vw * 0.7 && rect.height > vh * 0.35) {
+      addIssue('P1', 'sticky_header_overlap', `Fixed/sticky element uses ${Math.round((rect.height / vh) * 100)}% of mobile viewport height`, buildSelector(el));
+    }
+  }
+
+  // 3c. Broken images check (P1)
+  for (const img of Array.from(document.querySelectorAll('img'))) {
+    if (!isVisible(img)) continue;
+    if (img.complete && img.naturalWidth === 0) {
+      addIssue('P1', 'broken_image', `Visible <img> failed to load (naturalWidth=0): ${img.getAttribute('src') || 'no src'}`, buildSelector(img));
     }
   }
 

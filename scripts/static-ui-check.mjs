@@ -56,6 +56,9 @@ export function analyzeFileContent(relPath, content) {
     if (/<html\b/i.test(content) && !/<meta[^>]+name=["']viewport["']/i.test(content)) {
       issues.push({ priority: 'P1', rule: 'missing_viewport_meta', file: relPath, message: 'Missing <meta name="viewport"> tag; mobile layout will render zoomed out.' });
     }
+    if (/<html\b(?![^>]*\blang=)/i.test(content)) {
+      issues.push({ priority: 'P2', rule: 'missing_html_lang', file: relPath, message: 'Missing lang attribute on <html> (e.g. lang="vi").' });
+    }
   }
 
   return issues;

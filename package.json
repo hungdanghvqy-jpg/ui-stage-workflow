@@ -9,7 +9,9 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
+    "gate": "node scripts/ui-gate.mjs",
     "audit:static": "node scripts/static-ui-check.mjs",
-    "audit:ui": "node scripts/run-ui-audit.mjs"
+    "audit:ui": "node scripts/run-ui-audit.mjs",
+    "sync:skill": "node scripts/sync-skill.mjs"
   }
 }
