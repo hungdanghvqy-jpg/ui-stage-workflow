@@ -1,0 +1,4 @@
+node_modules/
+ui-audit-report/
+*.log
+.DS_Store

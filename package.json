@@ -1,0 +1,15 @@
+{
+  "name": "ui-stage-workflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stage-gated UI upgrade workflow, Design Lock template, and automated DOM/Visual audit scripts.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "audit:static": "node scripts/static-ui-check.mjs",
+    "audit:ui": "node scripts/run-ui-audit.mjs"
+  }
+}
