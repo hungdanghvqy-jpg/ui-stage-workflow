@@ -151,8 +151,11 @@ async def run_pipeline(scope):
             f"""
             Round {attempt} audit on {target_dir} (changed files: {impl['changed_files']}).
             1. Run `node scripts/static-ui-check.mjs --src {target_dir} --json` (or equivalent static UI check).
-            2. If dev_url is provided ({dev_url or 'none'}) and browser/Playwright/Browser MCP is available,
-               run `node scripts/run-ui-audit.mjs --url {dev_url} --viewports desktop,mobile` or evaluate `scripts/audit-payload.js`.
+            2. If dev_url is provided ({dev_url or 'none'}):
+               - If Playwright is installed on the host, run `node scripts/run-ui-audit.mjs --url {dev_url} --viewports desktop,mobile`.
+               - Else if AntiGem `browser_mcp` is available, open `{dev_url}` in both `mode="mobile"` and `mode="desktop"` (`browser_open_url`),
+                 run `node scripts/print-mcp-eval.mjs` and pass its output to `browser_eval_js`, check `browser_get_console_logs(only_errors=True)`,
+                 and capture `browser_computer(action="screenshot")` for visual review.
             3. Report exact P0/P1/P2 counts and issues. If no browser is available, report runtime_mode='RUNTIME_PENDING'
                and set status based on static check + mark runtime gap clearly.
             """,

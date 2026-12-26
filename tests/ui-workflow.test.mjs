@@ -7,6 +7,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { analyzeFileContent, scanDirectory } from '../scripts/static-ui-check.mjs';
 import { runBrowserAudit } from '../scripts/audit-payload.js';
+import { buildMcpEvalSnippet } from '../scripts/print-mcp-eval.mjs';
 
 const execFileAsync = promisify(execFile);
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -60,6 +61,13 @@ test('run-ui-audit.mjs CLI prints help cleanly', async () => {
 
 test('audit-payload exports runBrowserAudit function', () => {
   assert.equal(typeof runBrowserAudit, 'function');
+});
+
+test('print-mcp-eval builds a valid IIFE without ES export keyword', () => {
+  const snippet = buildMcpEvalSnippet({ maxIssuesPerRule: 5 });
+  assert.equal(snippet.startsWith('('), true);
+  assert.equal(snippet.includes('export function'), false);
+  assert.doesNotThrow(() => new Function(snippet));
 });
 
 test('required 5-stage skill, template, and workflow files exist', async () => {

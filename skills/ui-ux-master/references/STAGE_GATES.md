@@ -45,7 +45,12 @@ Không được chuyển sang giai đoạn tiếp theo khi Gate hiện tại ch�
 
 **Bước chạy tự động:**
 1. Chạy `node scripts/static-ui-check.mjs --src <source_dir>` để bắt lỗi tĩnh (tràn width cố định, `alert()`, thiếu label/viewport, xung đột Tailwind).
-2. Khi có trình duyệt (PC Playwright hoặc Browser Automation MCP): chạy `scripts/run-ui-audit.mjs` (hoặc inject `scripts/audit-payload.js`) trên cả **Desktop (`1440×1000` hoặc `1280×800`)** và **Mobile (`390×844` / `360×800`)**.
+2. Khi chạy trên **Máy tính (Playwright):** chạy `node scripts/run-ui-audit.mjs --url <dev_url> --viewports desktop,mobile,narrow`.
+3. Khi chạy trong **AntiGem (`browser_mcp`):**
+   - `browser_open_url` với `mode: "mobile"` rồi `mode: "desktop"`
+   - `browser_eval_js` chạy snippet tạo từ `node scripts/print-mcp-eval.mjs`
+   - `browser_get_console_logs` (`only_errors: true`) và `browser_read_network`
+   - `browser_computer` (`action: "screenshot"`) để đối chiếu hình ảnh trực quan ở cả 2 chế độ.
 
 **Tiêu chí qua Gate 4 (`PASS`):**
 - [ ] `0` lỗi **P0** (nút chính bị che, không thao tác được, lỗi JS crash trang).

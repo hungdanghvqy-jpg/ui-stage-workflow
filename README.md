@@ -49,7 +49,7 @@ node scripts/run-ui-audit.mjs --url http://localhost:5173 --out ./ui-audit-repor
 *Lưu ý: Nếu chạy trên máy chưa có Playwright/Chromium (như Termux), script sẽ báo `RUNTIME_PENDING` (exit code `2`) thay vì báo đỗ giả.*
 
 ### C. Dùng trong AntiGem (trên điện thoại) hoặc ChatGPT MCP (trên máy tính)
-1. **Trong AntiGem:** Bật **Browser Automation MCP** (`App Settings → MCP → Presets → Browser Automation MCP`) để agent chạy hàm `runBrowserAudit()` trong `scripts/audit-payload.js` trực tiếp trên trang web local, hoặc chạy workflow `workflows/ui_stage_pipeline.py` qua `run_workflow`.
+1. **Trong AntiGem:** Bạn đã có sẵn **Browser Automation MCP (`browser_mcp`)** — agent chạy `node scripts/print-mcp-eval.mjs` để lấy đoạn JS đưa vào `browser_eval_js` sau khi mở app bằng `browser_open_url` (`mode: "mobile"` & `mode: "desktop"`), kết hợp `browser_get_console_logs` và `browser_computer` (`action: "screenshot"`). Hoặc chạy workflow `workflows/ui_stage_pipeline.py` qua `run_workflow`.
 2. **Trong ChatGPT / Codex trên Windows (`AI-PROJECT-HUB`):** Sau khi kiểm thử ổn định ở repo này, gộp gói `skills/ui-ux-master/` và `scripts/audit-payload.js` vào hệ `MCP_HUB` / `ui-toolkit` để ChatGPT nhận được cả báo cáo JSON lẫn ảnh chụp thật mà bạn không phải chụp ảnh gửi tay.
 
 ---
